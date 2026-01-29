@@ -1,9 +1,14 @@
 <?php
+session_start();
 include('functions.php');
+check_session_id();
 
-// 入力チェック（簡易）
-if (!isset($_POST['url']) || $_POST['url'] === '' || !isset($_POST['id'])) {
-    exit('paramError');
+// 1. 入力チェック（URLとIDは必須！）
+if (!isset($_POST['url']) || $_POST['url'] === '') {
+    exit('エラー：URLが入力されていません。');
+}
+if (!isset($_POST['id']) || $_POST['id'] === '') {
+    exit('エラー：更新対象のIDが見つかりません。');
 }
 
 $url = $_POST['url'];
@@ -12,9 +17,17 @@ $time_page = $_POST['time_page'];
 $summary = $_POST['summary'];
 $id = $_POST['id'];
 
+// 2. 文字数チェック
+if (mb_strlen($summary) > 50) {
+    echo "<p>エラー：要約が長すぎます（50文字以下にしてください）。</p>";
+    echo "<p>現在の文字数: " . mb_strlen($summary) . "文字</p>";
+    // ブラウザの戻るボタンで戻ってもらう
+    exit();
+}
+
 $pdo = connect_to_db();
 
-// データ更新SQL
+// 3. 更新SQL
 $sql = 'UPDATE gs_logos_table SET url=:url, type=:type, time_page=:time_page, summary=:summary WHERE id=:id';
 
 $stmt = $pdo->prepare($sql);

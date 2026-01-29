@@ -1,5 +1,8 @@
 <?php
-include('functions.php'); // 関数を呼び出す
+session_start();             // 1. セッションを使う宣言
+include("functions.php");    // 2. 関数ファイル読み込み
+check_session_id();          // 3. ログイン状態のチェック
+
 $pdo = connect_to_db();   // DB接続
 
 // 論理削除されていない（deleted_atが空の）データだけ取得
@@ -39,7 +42,10 @@ foreach ($result as $record) {
 </head>
 <body>
   <fieldset>
-    <legend>根拠一覧（論理削除対応）</legend>
+    <legend>
+      LOGOS一覧（ようこそ <?= $_SESSION['name'] ?> さん）
+      <a href="logos_logout.php" style="color:red; font-size:12px; margin-left:10px;">[ログアウト]</a>
+    </legend>
     <a href="logos_input.php">入力画面</a>
     <table>
       <thead>

@@ -1,5 +1,7 @@
 <?php
-include('functions.php');
+session_start();             // 1. セッションを使う宣言
+include("functions.php");    // 2. 関数ファイル読み込み
+check_session_id();          // 3. 門番を作動させる！
 
 // IDがない場合は処理しない
 if (!isset($_GET['id'])) {
